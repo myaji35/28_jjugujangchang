@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  slug: MyString
+  description: MyText
+  price: 1
+  weight: 1
+  stock_quantity: 1
+  spicy_level: MyString
+  available: false
+
+two:
+  name: MyString
+  slug: MyString
+  description: MyText
+  price: 1
+  weight: 1
+  stock_quantity: 1
+  spicy_level: MyString
+  available: false

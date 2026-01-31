@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko" class="h-full">
+  <head>
+    <title><%= content_for(:title) || "주구장창 - 1인 가구를 위한 쭈꾸미 정기구독" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="<%= content_for(:description) || '주구장창 생각나는 맛! 1인 가구를 위한 300g 쭈꾸미 정기구독 서비스' %>">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="주구장창">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="h-full bg-gray-50">
+    <%# Navigation %>
+    <nav class="fixed top-0 left-0 right-0 bg-white border-b border-gray-200 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <%# Logo %>
+          <%= link_to root_path, class: "flex items-center space-x-2" do %>
+            <span class="text-2xl font-bold text-red-600">주구장창</span>
+          <% end %>
+
+          <%# Desktop Navigation %>
+          <div class="hidden md:flex items-center space-x-8">
+            <%= link_to "제품", products_path, class: "text-gray-700 hover:text-red-600 font-medium" %>
+            <%= link_to "가맹점", stores_path, class: "text-gray-700 hover:text-red-600 font-medium" %>
+
+            <% if logged_in? %>
+              <%= link_to "마이페이지", profile_path, class: "text-gray-700 hover:text-red-600 font-medium" %>
+              <%= button_to "로그아웃", logout_path, method: :delete, class: "text-gray-700 hover:text-red-600 font-medium" %>
+            <% else %>
+              <%= link_to "로그인", login_path, class: "text-gray-700 hover:text-red-600 font-medium" %>
+              <%= link_to "회원가입", signup_path, class: "bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 font-medium" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <%# Flash Messages %>
+    <% if flash.any? %>
+      <div class="fixed top-20 right-4 z-50 space-y-2">
+        <% flash.each do |type, message| %>
+          <div class="<%= type == 'notice' ? 'bg-green-50 border-green-200 text-green-800' : 'bg-red-50 border-red-200 text-red-800' %> border px-4 py-3 rounded-lg shadow-lg max-w-md" data-controller="flash" data-action="click->flash#dismiss">
+            <p class="text-sm font-medium"><%= message %></p>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <%# Main Content %>
+    <main class="pt-16 min-h-screen">
+      <%= yield %>
+    </main>
+
+    <%# Footer %>
+    <footer class="bg-gray-900 text-white mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <h3 class="text-xl font-bold mb-4">주구장창</h3>
+            <p class="text-gray-400 text-sm">주구장창 생각나는 맛!<br>1인 가구를 위한 쭈꾸미 정기구독</p>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">고객센터</h4>
+            <p class="text-gray-400 text-sm">평일 10:00 - 18:00<br>주말 및 공휴일 휴무</p>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">바로가기</h4>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li><%= link_to "제품 보기", products_path, class: "hover:text-white" %></li>
+              <li><%= link_to "가맹점 찾기", stores_path, class: "hover:text-white" %></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">회사 정보</h4>
+            <p class="text-gray-400 text-sm">© 2026 주구장창<br>All rights reserved.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

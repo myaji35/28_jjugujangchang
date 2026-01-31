@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Ruby
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: 3.3.10
+        bundler-cache: true
+
+    - name: Install dependencies
+      run: |
+        bundle install --jobs 4 --retry 3
+
+    - name: Setup Database
+      env:
+        RAILS_ENV: test
+      run: |
+        bin/rails db:create db:schema:load
+
+    - name: Run Tests
+      env:
+        RAILS_ENV: test
+      run: |
+        bin/rails test
+
+    - name: Run Rubocop
+      run: |
+        bin/rubocop --parallel
+
+    - name: Run Brakeman (Security Check)
+      run: |
+        bin/brakeman -q -z
+
+  assets:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Ruby
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: 3.3.10
+        bundler-cache: true
+
+    - name: Install dependencies
+      run: |
+        bundle install --jobs 4 --retry 3
+
+    - name: Precompile assets
+      env:
+        RAILS_ENV: production
+        SECRET_KEY_BASE: dummy_secret_for_ci
+      run: |
+        bin/rails assets:precompile
+
+    - name: Build Tailwind CSS
+      run: |
+        bin/rails tailwindcss:build

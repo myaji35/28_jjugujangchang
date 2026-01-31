@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  total_price: 1
+  status: 1
+  tracking_number: MyString
+  shipped_at: 2026-01-31 19:26:22
+  delivered_at: 2026-01-31 19:26:22
+  payment_method: MyString
+  portone_transaction_id: MyString
+
+two:
+  user: two
+  total_price: 1
+  status: 1
+  tracking_number: MyString
+  shipped_at: 2026-01-31 19:26:22
+  delivered_at: 2026-01-31 19:26:22
+  payment_method: MyString
+  portone_transaction_id: MyString
